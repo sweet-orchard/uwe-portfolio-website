@@ -1,100 +1,439 @@
-:root {
-  --ink: #111;
-  --muted: #555;
-  --line: #dcdcdc;
-  --placeholder: #ebe9e4;
-  --script: "Caveat", cursive;
-  --mono: "Roboto Mono", ui-monospace, monospace;
-  --gutter: clamp(20px, 5.4vw, 78px);
+/* =========================================================
+   Vira Saienko portfolio - styles
+   Layout: desktop first, then two "media queries" below
+   that change things for tablet (900px) and mobile (560px).
+   ========================================================= */
+
+
+/* ---------- 1. BASICS (apply to every page) ---------- */
+
+/* make width/height include padding and borders (easier maths) */
+* {
+  box-sizing: border-box;
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+
 body {
-  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
-  background: #fff; color: var(--ink); font-family: var(--mono); font-size: 16px; line-height: 1.5;
+  margin: 0;                      /* remove the default white gap */
+  font-family: "Roboto Mono", monospace;
+  font-size: 16px;
+  color: #111111;
+  background: white;
+  /* these 3 lines keep the footer at the bottom of short pages */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
-a { color: inherit; text-decoration: none; }
-.wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 var(--gutter); }
-main { flex: 1; }
 
-/* header */
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; position: relative; }
-.site-header .wrap::after { content: ""; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; border-bottom: 1px solid var(--line); }
-.logo { font-family: var(--script); font-size: 30px; line-height: 1; }
-.nav { display: flex; align-items: center; gap: 28px; }
-.nav a { position: relative; font-size: 16px; }
-.nav a[aria-current="page"] { padding-left: 18px; }
-.nav a[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--ink); }
-.menu-btn, .menu-close { display: none; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; line-height: 0; }
-.menu-btn img { display: block; width: 44px; height: 44px; }
+main {
+  flex: 1;                        /* main grows to fill the empty space */
+}
 
-/* mobile overlay */
-.overlay { position: fixed; inset: 0; z-index: 10; background: var(--ink); color: #fff; padding: 28px var(--gutter); display: none; }
-.overlay.open { display: block; }
-.overlay .menu-close { display: block; margin: 0 -8px 0 auto; padding: 8px; color: #fff; }
-.overlay ul { list-style: none; margin: 56px 0 0; padding: 0 0 0 14px; }
-.overlay li { margin-bottom: 28px; }
-.overlay a { position: relative; font-family: var(--script); font-size: 44px; line-height: 1.1; }
-.overlay a[aria-current="page"]::before { content: ""; position: absolute; left: -22px; top: 52%; width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: #fff; }
+a {
+  color: inherit;                 /* links use the normal text colour */
+  text-decoration: none;          /* no underline */
+}
 
-/* page titles */
-.page-title { font-family: var(--script); font-weight: 500; font-size: clamp(48px, 6vw, 72px); line-height: 1.1; margin: 0; }
-.lede { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
-.page-head { padding-top: clamp(40px, 7vw, 80px); }
+/* .wrap = the centred content column used by header, main and footer */
+.wrap {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;                 /* auto left/right = centred */
+}
 
-/* home */
-.hero { display: grid; grid-template-columns: 1fr 1.45fr; align-items: center; gap: 24px; min-height: 480px; padding: 40px 0; }
-.hello { position: relative; padding-top: 70px; }
-.tag { position: absolute; top: 0; left: 175px; display: flex; align-items: flex-start; gap: 6px; font-size: 13px; color: var(--muted); }
-.tag svg { width: 40px; height: 32px; margin-top: -6px; }
-.hello h1 { margin: 0; display: flex; align-items: baseline; gap: 14px; font-family: var(--script); font-weight: 400; line-height: 1; }
-.hello .hi { font-size: 44px; font-style: italic; }
-.hello .name { position: relative; font-size: 96px; font-weight: 500; padding-bottom: 14px; }
-.hello .name svg { position: absolute; left: 4px; bottom: 0; width: 126px; height: 8px; }
-.hello p { margin: 18px 0 0; color: var(--muted); font-size: 16px; }
-.hero img { width: 100%; height: auto; display: block; }
 
-/* about */
-.about { display: grid; grid-template-columns: minmax(200px, 240px) 1fr; align-items: center; gap: 22px; margin: 56px 0 72px; }
-.ph { background: var(--placeholder); border: 1px solid #e0ddd6; aspect-ratio: 1; width: 100%; }
-.about h2, .comp h2 { font-family: var(--script); font-weight: 500; font-size: 28px; margin: 0; line-height: 1.1; }
-.about p { margin: 4px 0 0; font-size: 12px; }
+/* ---------- 2. HEADER AND NAVIGATION ---------- */
 
-/* compositions */
-.comps { display: flex; flex-direction: column; gap: 56px; margin: 56px 0 72px; }
-.comp { display: grid; grid-template-columns: minmax(0, 278px) minmax(0, 1fr); align-items: center; gap: 22px; }
-.comp:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 278px); }
-.comp:nth-child(even) .ph { order: 2; }
-.comp .small { font-size: 9px; color: var(--muted); }
-.comp h3 { font-size: 15px; font-weight: 500; margin: 4px 0; letter-spacing: .06em; }
-.comp .desc { font-size: 10px; margin: 0 0 4px; }
-.reflect-space { height: 40px; }
+.site-header .wrap {
+  display: flex;                  /* put logo and nav side by side */
+  justify-content: space-between; /* logo left, nav right */
+  align-items: center;            /* line them up vertically */
+  height: 80px;
+  border-bottom: 1px solid #dddddd;
+}
 
-/* footer */
-.site-footer { margin-top: 24px; }
-.site-footer .wrap { padding-top: 0; }
-.site-footer p { margin: 0; padding: 28px 0 32px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.logo {
+  font-family: "Caveat", cursive;
+  font-size: 30px;
+}
 
-/* tablet */
+.nav {
+  display: flex;
+  gap: 28px;                      /* space between the links */
+}
+
+/* the link of the page you are on gets a dot in front of it */
+.nav a[aria-current="page"] {
+  position: relative;
+  padding-left: 18px;
+}
+
+.nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;             /* 50% makes a square into a circle */
+  background: #111111;
+}
+
+/* the hamburger button is hidden on desktop (shown on tablet/mobile) */
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.menu-btn img {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+
+/* ---------- 3. MOBILE MENU (the dark full-screen menu) ---------- */
+
+.overlay {
+  display: none;                  /* hidden until the button is clicked */
+  position: fixed;                /* stays on top of the screen */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;                    /* put it above everything else */
+  background: #111111;
+  padding: 28px 5%;
+}
+
+/* javascript adds the word "open" to show the menu */
+.overlay.open {
+  display: block;
+}
+
+.menu-close {
+  display: block;
+  margin-left: auto;              /* pushes the X to the right */
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.overlay ul {
+  list-style: none;               /* no bullet points from the list */
+  margin: 50px 0 0 0;
+  padding-left: 20px;
+}
+
+.overlay li {
+  margin-bottom: 28px;
+}
+
+.overlay a {
+  position: relative;
+  font-family: "Caveat", cursive;
+  font-size: 44px;
+  color: white;
+}
+
+.overlay a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 22px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: white;
+}
+
+
+/* ---------- 4. PAGE TITLES ---------- */
+
+.page-head {
+  padding-top: 70px;
+}
+
+.page-title {
+  font-family: "Caveat", cursive;
+  font-size: 70px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.lede {
+  font-size: 13px;
+  color: #555555;
+  margin: 6px 0 0 0;
+}
+
+
+/* ---------- 5. HOME PAGE ---------- */
+
+.hero {
+  display: flex;                  /* text on the left, picture on the right */
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 0;
+}
+
+.hello {
+  position: relative;             /* lets .tag be placed inside this box */
+  width: 40%;
+  padding-top: 70px;
+}
+
+/* the little "[ veera ]" note with the arrow */
+.tag {
+  position: absolute;
+  top: 0;
+  left: 175px;
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  color: #555555;
+}
+
+.tag svg {
+  width: 40px;
+  height: 32px;
+}
+
+.hello h1 {
+  display: flex;
+  align-items: baseline;          /* line the two words up on the same line */
+  gap: 14px;
+  margin: 0;
+  font-family: "Caveat", cursive;
+  font-weight: 400;
+}
+
+.hi {
+  font-size: 44px;
+  font-style: italic;
+}
+
+.name {
+  position: relative;
+  font-size: 96px;
+  font-weight: 500;
+  padding-bottom: 14px;
+}
+
+/* the hand-drawn line under "Vira" */
+.name svg {
+  position: absolute;
+  left: 4px;
+  bottom: 0;
+  width: 126px;
+  height: 8px;
+}
+
+.hello p {
+  margin: 18px 0 0 0;
+  color: #555555;
+}
+
+.hero img {
+  width: 55%;
+  height: auto;
+}
+
+
+/* ---------- 6. ABOUT PAGE ---------- */
+
+.about {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 56px 0 72px 0;
+}
+
+/* .ph = grey placeholder box where a photo will go */
+.ph {
+  background: #ebe9e4;
+  border: 1px solid #e0ddd6;
+}
+
+.about .ph {
+  width: 240px;
+  height: 240px;
+}
+
+.about h2 {
+  font-family: "Caveat", cursive;
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.about p {
+  font-size: 12px;
+  margin: 4px 0 0 0;
+}
+
+
+/* ---------- 7. COMPOSITIONS PAGE ---------- */
+
+.comps {
+  margin: 56px 0 72px 0;
+}
+
+.comp {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 56px;
+}
+
+/* every second composition has the picture on the right */
+.comp:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.comp .ph {
+  width: 278px;
+  height: 278px;
+}
+
+.comp .txt {
+  flex: 1;                        /* text takes the remaining space */
+}
+
+.comp h3 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 4px 0;
+}
+
+.comp .desc {
+  font-size: 10px;
+  margin: 0 0 4px 0;
+}
+
+.small {
+  font-size: 9px;
+  color: #555555;
+}
+
+
+/* ---------- 8. REFLECTION PAGE ---------- */
+
+.reflect-space {
+  height: 40px;
+}
+
+
+/* ---------- 9. FOOTER ---------- */
+
+.site-footer {
+  margin-top: 24px;
+}
+
+.site-footer p {
+  margin: 0;
+  padding: 28px 0 32px 0;
+  border-top: 1px solid #dddddd;
+  font-size: 12px;
+  color: #555555;
+}
+
+
+/* =========================================================
+   TABLET: screens up to 900px wide
+   (only the things that change are listed here)
+   ========================================================= */
 @media (max-width: 900px) {
-  .nav { display: none; }
-  .menu-btn { display: block; }
-  .site-header .wrap { height: 70px; }
-  .hero { grid-template-columns: 1fr; min-height: 0; padding: 24px 0 56px; }
-  .hello { padding-top: 60px; }
-  .hello .name { font-size: 80px; }
-  .about { grid-template-columns: 1fr; gap: 28px; }
-  .about .ph { aspect-ratio: 2.7; }
-  .comp { grid-template-columns: minmax(0, 165px) 1fr; gap: 18px; }
-  .comp:nth-child(even) { grid-template-columns: 1fr minmax(0, 165px); }
-  .comps { gap: 40px; }
+
+  /* swap the full nav for the hamburger button */
+  .nav {
+    display: none;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .site-header .wrap {
+    height: 70px;
+  }
+
+  /* home: stack the text above the picture */
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 0 56px 0;
+  }
+
+  .hello {
+    width: 100%;
+    padding-top: 60px;
+  }
+
+  .name {
+    font-size: 80px;
+  }
+
+  .hero img {
+    width: 100%;
+  }
+
+  /* about: stack the photo above the text */
+  .about {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about .ph {
+    width: 100%;
+    height: 240px;
+  }
+
+  /* compositions: smaller pictures */
+  .comp .ph {
+    width: 165px;
+    height: 165px;
+  }
+
+  .comp {
+    margin-bottom: 40px;
+  }
 }
-/* mobile */
+
+
+/* =========================================================
+   MOBILE: screens up to 560px wide
+   ========================================================= */
 @media (max-width: 560px) {
-  .hello .hi { font-size: 34px; }
-  .hello .name { font-size: 62px; }
-  .tag { left: 110px; }
-  .comp, .comp:nth-child(even) { grid-template-columns: 1fr; }
-  .comp:nth-child(even) .txt { order: 0; }
-  .about .ph { aspect-ratio: 1.5; }
+
+  .hi {
+    font-size: 34px;
+  }
+
+  .name {
+    font-size: 62px;
+  }
+
+  .tag {
+    left: 110px;
+  }
+
+  .about .ph {
+    height: 200px;
+  }
+
+  /* compositions: picture on top, text underneath */
+  .comp,
+  .comp:nth-child(even) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .comp .ph {
+    width: 100%;
+    height: 250px;
+  }
 }

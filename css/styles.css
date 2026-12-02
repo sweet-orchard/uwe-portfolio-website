@@ -24,12 +24,13 @@ main { flex: 1; }
 .nav { display: flex; gap: 24px; }
 .nav a { position: relative; font-size: 16px; }
 .nav a[aria-current="page"]::before { content: ""; position: absolute; left: -14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--ink); }
-.menu-btn, .menu-close { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: inherit; }
+.menu-btn, .menu-close { display: none; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; line-height: 0; }
+.menu-btn img { display: block; width: 44px; height: 44px; }
 
 /* mobile overlay */
 .overlay { position: fixed; inset: 0; z-index: 10; background: var(--ink); color: #fff; padding: 28px var(--gutter); display: none; }
 .overlay.open { display: block; }
-.overlay .menu-close { display: block; margin-left: auto; color: #fff; }
+.overlay .menu-close { display: block; margin: 0 -8px 0 auto; padding: 8px; color: #fff; }
 .overlay ul { list-style: none; margin: 56px 0 0; padding: 0 0 0 14px; }
 .overlay li { margin-bottom: 28px; }
 .overlay a { position: relative; font-family: var(--script); font-size: 44px; line-height: 1.1; }

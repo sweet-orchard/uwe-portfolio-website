@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- PLACEHOLDER illustration: replace with the exported cat artwork from Figma -->
+  <path d="M5 262c30-4 60-14 90-12h330l140-6c60 2 100 10 130 24"/>
+  <path d="M170 280c60-6 130-6 205 0" />
+  <!-- pinned notes -->
+  <path d="M128 26l100-6 12 100-104 12z"/><path d="M148 52h60M148 66h50"/><rect x="156" y="78" width="46" height="36"/>
+  <path d="M470 38h62v70h-62z"/><path d="M486 78l-10-8 10-8M508 62l10 8-10 8M502 58l-8 24"/>
+  <path d="M580 56l62 4-4 54-62-4z"/><path d="M596 90c8-8 12 6 20-2s12 4 18-2"/>
+  <!-- cat -->
+  <path fill="#111" d="M262 238c-6-60 18-110 62-118l14-52 30 36 40-10 14 30-12 42c-8 30 0 60 10 72z"/>
+  <path fill="#111" d="M225 240c-26-30-14-70 14-62 14 6 4 28-4 38 0 14 4 22 12 30z"/>
+  <path d="M356 112l6-10M360 118l10-8M404 122l4-8" stroke="#fff"/>
+  <!-- laptop -->
+  <path fill="#fff" d="M380 252l24-96 128-6-26 100z"/><path d="M372 252h156"/>
+  <path fill="#111" d="M440 200l8-22 8 22z"/>
+  <!-- desk items -->
+  <path fill="#111" d="M205 262l90-16 40 4-4 14-120 6z"/><path d="M360 238l40 10"/>
+  <path d="M60 246h130l-4 10H56z"/><path fill="#fff" d="M70 236h112l4 10H66z"/><path d="M92 216v20h50v-20z"/><path d="M142 222c14-2 14 14 0 14"/><path d="M104 200c-6-8 6-12 0-20M120 200c-6-8 6-12 0-20"/>
+  <!-- plant -->
+  <path d="M628 196c-12-8-14-36 4-46 14 14 12 34-4 46zM640 190c14-6 24-20 20-34-16 6-26 20-20 34z" fill="#111"/>
+  <path d="M624 200h40l-6 48h-28z" fill="#fff"/>
+</svg>
